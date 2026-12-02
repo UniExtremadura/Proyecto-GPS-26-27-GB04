@@ -1,21 +1,17 @@
 """Monitorización de la web con OpenTelemetry y Grafana Cloud (Práctica 5).
 
-Envía a Grafana Cloud las tres señales de OpenTelemetry:
-    métricas  -> Prometheus (grafanacloud-<stack>-prom), cada 10 segundos
-    trazas    -> Tempo, una por petición
-    logs      -> Loki, los mensajes de la web
+Envía a Grafana Cloud las tres señales de OpenTelemetry.
 
 Dos tipos de métricas:
-    1. Las estándar de OpenTelemetry, que crea la instrumentación automática de Flask:
-       http_server_request_duration_seconds_* con las etiquetas http_route,
-       http_request_method y http_response_status_code (las que usa la guía de la práctica).
+    1. Las estándar de OpenTelemetry:
+       http_server_request_duration_seconds_*
+       http_request_method y http_response_status_code
     2. Las propias de la tienda:
-       hobbit_peticiones_en_curso   peticiones que se están atendiendo ahora
-       hobbit_acciones_total        compras, logins, inscripciones... y si salieron bien o mal
+       hobbit_peticiones_en_curso   
+       hobbit_acciones_total  
 
-Solo envía datos si existe OTEL_EXPORTER_OTLP_ENDPOINT, que se lee del archivo Proyecto/.env
-(no se sube a GitHub porque lleva el token). Sin él, o en las pruebas, no envía nada
-y la web funciona igual. Se registra solo como el resto de rutas, porque tiene un `bp`.
+Solo envía datos si existe OTEL_EXPORTER_OTLP_ENDPOINT, que se lee del archivo Proyecto/.env.
+
 """
 import logging
 import os
@@ -32,7 +28,6 @@ bp = Blueprint("monitorizacion", __name__)
 
 NOMBRE_SERVICIO = "hogar-del-hobbit"
 
-# Acciones de negocio: (endpoint de Flask, método) -> nombre de la acción
 ACCIONES = {
     ("usuarios.login", "POST"): "login",
     ("usuarios.registro", "POST"): "registro",
@@ -48,8 +43,6 @@ _estado = {"proveedor": None, "real": False}
 _instrumentos = {}
 registro = logging.getLogger("hogar_del_hobbit")
 
-
-# ---------------------------------------------------------------- configuración
 
 def _cargar_env(carpeta):
     """Lee Proyecto/.env (líneas CLAVE=valor) sin pisar las variables que ya existan."""
@@ -154,9 +147,6 @@ def _al_registrar(estado):
         print(f" * Monitorización activa: métricas, trazas y logs enviados a {os.environ['OTEL_EXPORTER_OTLP_ENDPOINT']}")
     elif not _estado["real"]:
         configurar()
-
-
-# ---------------------------------------------------------------- medición
 
 def _resultado(accion, respuesta):
     if respuesta.status_code >= 400:

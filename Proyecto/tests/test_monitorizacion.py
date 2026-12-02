@@ -1,7 +1,6 @@
 """Pruebas de la monitorización con OpenTelemetry (Práctica 5).
 
-Usan un lector en memoria: comprueban qué métricas propias se generarían sin enviar nada a Grafana.
-Las métricas HTTP estándar las crea la instrumentación de OpenTelemetry para Flask, que solo se activa con .env.
+Comprueban qué métricas propias se generarían sin enviar nada a Grafana.
 """
 import os
 

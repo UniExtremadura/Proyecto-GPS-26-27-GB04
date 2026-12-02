@@ -6,10 +6,10 @@ La web envía **métricas, trazas y logs** a Grafana Cloud con OpenTelemetry. El
 
 | Archivo | Para qué sirve |
 |---|---|
-| `Proyecto/app/routes/monitorizacion.py` | Activa OpenTelemetry al arrancar: instrumentación automática de Flask, métricas propias y envío a Grafana Cloud. Se registra solo, como el resto de rutas |
-| `Proyecto/tests/test_monitorizacion.py` | 8 pruebas que comprueban las métricas propias sin enviar nada a Grafana |
+| `Proyecto/app/routes/monitorizacion.py` | Activa OpenTelemetry al arrancar |
+| `Proyecto/tests/test_monitorizacion.py` | 8 pruebas que comprueban las métricas propias |
 | `Proyecto/generar_trafico.py` | Simula varios usuarios navegando, comprando e iniciando sesión |
-| `Proyecto/.env.example` | Plantilla del archivo `.env`, que lleva el token y no se sube a GitHub |
+| `Proyecto/.env.example` | Plantilla del archivo `.env`, que lleva el token |
 | `docs/grafana/dashboard-hogar-del-hobbit.json` | Dashboard exportado, con 11 paneles |
 
 ## Qué se envía

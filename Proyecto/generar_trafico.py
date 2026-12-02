@@ -1,16 +1,13 @@
-"""Genera tráfico de prueba contra la web para que el Dashboard de Grafana muestre actividad (Práctica 5).
+"""Genera tráfico de prueba (Práctica 5).
 
 Simula varios usuarios a la vez que navegan por la tienda, buscan, miran eventos y el foro,
-inician sesión (bien y mal), compran y escriben al formulario de contacto. También pide alguna
-página que no existe, para que se vean errores 404 en Grafana.
+inician sesión, compran y escriben al formulario de contacto. También pide alguna
+página que no existe.
 
-Uso (con la web ya arrancada en otra terminal):
+Uso:
     python generar_trafico.py                      # 3 usuarios durante 10 minutos
     python generar_trafico.py --usuarios 5 --minutos 30
     python generar_trafico.py --url http://127.0.0.1:5000
-
-Solo usa la biblioteca estándar de Python: no hay que instalar nada.
-Para pararlo antes de tiempo: Ctrl + C.
 """
 import argparse
 import http.cookiejar
@@ -79,8 +76,6 @@ class Usuario:
         if token:
             datos["csrf_token"] = token.group(1)
         return datos
-
-    # -------------------------------------------------------- escenarios
 
     def mirar_tienda(self):
         _, html, _ = self.seguir("/")
