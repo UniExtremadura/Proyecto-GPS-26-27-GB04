@@ -546,7 +546,8 @@
           "refId": "A",
           "legendFormat": "",
           "range": false,
-          "instant": true
+          "instant": true,
+          "format": "table"
         }
       ],
       "fieldConfig": {
@@ -562,6 +563,11 @@
           "options": {
             "excludeByName": {
               "Time": true
+            },
+            "indexByName": {
+              "accion": 0,
+              "resultado": 1,
+              "Value": 2
             },
             "renameByName": {
               "accion": "Acción",
